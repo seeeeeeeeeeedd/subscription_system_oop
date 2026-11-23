@@ -26,3 +26,12 @@ class SubscriptionService:
                 client_subscribed.append(client.get_login())
 
         return client_subscribed
+
+    def get_beta_access_clients(self) -> list[str]:
+        beta_access_clients = []
+
+        for client in self.__clients.values():
+            if client.has_beta_access():
+                beta_access_clients.append(client.get_login())
+
+        return beta_access_clients
