@@ -6,6 +6,9 @@ class SubscriptionService:
         self.__clients = {}
 
     def add_client(self, client: Client) -> bool:
+        if not isinstance(client, Client):
+            return False
+
         current_client_login = client.get_login()
 
         if current_client_login not in self.__clients:
