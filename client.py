@@ -9,6 +9,9 @@ class Client(ABC):
     def get_login(self) -> str:
         return self.__login
 
+    def has_beta_access(self) -> bool:
+        return False
+
     @abstractmethod
     def is_subscribed(self) -> bool:
         pass
