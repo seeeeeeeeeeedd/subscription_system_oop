@@ -12,3 +12,8 @@ class SubscriptionService:
             self.__clients[current_client_login] = client
             return True
         return False
+
+    def get_clients_count(self) -> int:
+        clients_count = len(self.__clients)
+
+        return clients_count
