@@ -17,3 +17,12 @@ class SubscriptionService:
         clients_count = len(self.__clients)
 
         return clients_count
+
+    def get_client_subscribed(self) -> list[str]:
+        client_subscribed = []
+
+        for client in self.__clients.values():
+            if client.is_subscribed():
+                client_subscribed.append(client.get_login())
+
+        return client_subscribed
