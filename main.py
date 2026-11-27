@@ -7,6 +7,7 @@ UNKNOWN_COMMAND_MESSAGE = 'Неизвестная команда. Попробу
 LOGIN_TAKEN_MESSAGE = 'Клиент с таким логином уже существует'
 CLIENT_ADDED_MESSAGE = 'Клиент успешно зарегистрирован'
 EMPTY_VALUE_MESSAGE = 'Значение не может быть пустым'
+EMPTY_LIST_MESSAGE = 'Список клиентов пуст'
 
 commands = {
     '1': 'Зарегистрировать клиента',
@@ -90,10 +91,16 @@ while is_program_running:
             print(f'Всего клиентов: {clients_count}')
         elif user_command_number == SUBSCRIBED_COMMAND:
             clients_subscribed = service.get_client_subscribed()
-            print(f'Подписанные клиенты: {clients_subscribed}')
+            if not clients_subscribed:
+                print(EMPTY_LIST_MESSAGE)
+            for client in clients_subscribed:
+                print(f'Подписанный клиент: {client}')
         elif user_command_number == BETA_COMMAND:
             beta_access_clients = service.get_beta_access_clients()
-            print(f'Клиенты с бета-доступом: {beta_access_clients}')
+            if not beta_access_clients:
+                print(EMPTY_LIST_MESSAGE)
+            for client in beta_access_clients:
+                print(f'Клиенты с бета-доступом: {client}')
         elif user_command_number == EXIT_COMMAND:
             print('Выход из программы')
             is_program_running = False
