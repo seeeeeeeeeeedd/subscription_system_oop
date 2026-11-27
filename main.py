@@ -39,12 +39,12 @@ def print_client_types() -> None:
         print(f'{number}: {title}')
 
 
-def input_required(message: str) -> str:
-    user_input = input(message).strip()
+def input_required(prompt: str) -> str:
+    user_input = input(prompt).strip()
 
     while not user_input:
         print(EMPTY_VALUE_MESSAGE)
-        user_input = input(message).strip()
+        user_input = input(prompt).strip()
 
     return user_input
 
