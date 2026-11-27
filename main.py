@@ -61,6 +61,7 @@ def register_client() -> None:
         client_class = PremiumClient
     else:
         print(UNKNOWN_COMMAND_MESSAGE)
+
         return
 
     user_login = input_required('Введите логин: ')
