@@ -68,7 +68,11 @@ def register_client() -> None:
     user_login = input_required('Введите логин: ')
     user_password = input_required('Введите пароль: ')
 
-    client = client_class(user_login, user_password)
+    try:
+        client = client_class(user_login, user_password)
+    except ValueError as error:
+        print(error)
+        return
 
     if service.add_client(client):
         print(CLIENT_ADDED_MESSAGE)
